@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频可视化播放器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>音频可视化播放器</h1>
+        
+        <div class="upload-area" id="uploadArea">
+            <p>拖拽音频文件到此处，或</p>
+            <input type="file" id="fileInput" accept="audio/*">
+            <label for="fileInput" class="file-label">选择文件</label>
+            <p class="file-info" id="fileInfo"></p>
+        </div>
+
+        <div class="visualization-container">
+            <canvas id="visualizer"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="play-controls">
+                <button id="playBtn" class="btn" disabled>▶</button>
+                <button id="pauseBtn" class="btn" disabled>⏸</button>
+                <button id="stopBtn" class="btn" disabled>⏹</button>
+            </div>
+
+            <div class="progress-container">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" class="progress-bar" min="0" max="100" value="0">
+                <span id="totalTime">0:00</span>
+            </div>
+
+            <div class="volume-container">
+                <span>🔊</span>
+                <input type="range" id="volumeBar" class="volume-bar" min="0" max="100" value="80">
+                <span id="volumeValue">80%</span>
+            </div>
+        </div>
+
+        <div class="settings">
+            <div class="setting-group">
+                <label>可视化模式：</label>
+                <select id="visualMode">
+                    <option value="bars">频谱柱状图</option>
+                    <option value="wave">波形图</option>
+                    <option value="circle">圆形频谱</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label>颜色主题：</label>
+                <select id="colorTheme">
+                    <option value="dark">暗色</option>
+                    <option value="light">亮色</option>
+                    <option value="rainbow">彩虹</option>
+                    <option value="mono">单色</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
